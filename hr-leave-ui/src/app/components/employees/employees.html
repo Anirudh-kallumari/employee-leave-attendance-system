@@ -1,0 +1,46 @@
+<h3>Employees Master</h3>
+<div *ngIf="msg" class="alert alert-info py-2">{{msg}}</div>
+
+<form (ngSubmit)="save()" #f="ngForm" class="card p-3 mb-4">
+  <div class="row g-2">
+    <div class="col-md-2"><input class="form-control" name="code" [(ngModel)]="form.employeeCode" placeholder="EMP001" required></div>
+    <div class="col-md-2"><input class="form-control" name="fn" [(ngModel)]="form.firstName" placeholder="First Name" required></div>
+    <div class="col-md-2"><input class="form-control" name="ln" [(ngModel)]="form.lastName" placeholder="Last Name" required></div>
+    <div class="col-md-3"><input class="form-control" name="em" type="email" [(ngModel)]="form.email" placeholder="Email" required></div>
+    <div class="col-md-3"><input class="form-control" name="ph" [(ngModel)]="form.phone" placeholder="Phone (10 digits)" required></div>
+    <div class="col-md-3"><input class="form-control" name="des" [(ngModel)]="form.designation" placeholder="Designation" required></div>
+    <div class="col-md-3"><input class="form-control" name="jd" type="date" [(ngModel)]="form.joiningDate" required></div>
+    <div class="col-md-3">
+      <select class="form-select" name="dept" [(ngModel)]="form.departmentId" required>
+        <option value="">Select Department</option>
+        <option *ngFor="let d of depts" [value]="d.departmentId">{{d.departmentName}}</option>
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-1">
+      <button class="btn btn-primary w-100" [disabled]="f.invalid">{{editId ? 'Update' : 'Add Employee'}}</button>
+      <button type="button" class="btn btn-secondary" *ngIf="editId" (click)="reset()">X</button>
+    </div>
+  </div>
+</form>
+
+<input class="form-control mb-2" [(ngModel)]="search" placeholder="Search employees by name, code, or department...">
+<table class="table table-bordered">
+  <thead><tr><th>Code</th><th>Name</th><th>Department</th><th>Designation</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    <tr *ngFor="let e of filtered">
+      <td>{{e.employeeCode}}</td><td>{{e.firstName}} {{e.lastName}}</td><td>{{e.department?.departmentName}}</td><td>{{e.designation}}</td>
+      <td><span class="badge" [ngClass]="e.status==='ACTIVE'?'bg-success':'bg-danger'">{{e.status}}</span></td>
+      <td>
+        <button class="btn btn-sm btn-info me-1" (click)="selected=e">View</button>
+        <button class="btn btn-sm btn-warning me-1" (click)="edit(e)">Edit</button>
+        <button class="btn btn-sm btn-danger" (click)="deactivate(e.employeeId)">Delete/Deactivate</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="selected" class="card p-3 mt-3 bg-light">
+  <h5>Employee Details: {{selected.firstName}} {{selected.lastName}} ({{selected.employeeCode}})</h5>
+  <p class="mb-1">Email: {{selected.email}} | Phone: {{selected.phone}} | Joined: {{selected.joiningDate}}</p>
+  <button class="btn btn-sm btn-secondary w-25" (click)="selected=null">Close Details</button>
+</div>

@@ -1,0 +1,20 @@
+<h3 class="mb-4">HR Operations Dashboard</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card text-bg-primary p-3"><h6>Active Employees</h6><h2>{{emps}}</h2></div></div>
+  <div class="col-md-3"><div class="card text-bg-success p-3"><h6>Departments</h6><h2>{{depts}}</h2></div></div>
+  <div class="col-md-3"><div class="card text-bg-warning p-3"><h6>Pending Leaves</h6><h2>{{pendingLeaves}}</h2></div></div>
+  <div class="col-md-3"><div class="card text-bg-info p-3"><h6>Present Today</h6><h2>{{presentToday}}</h2></div></div>
+</div>
+
+<h5>Recent Leave Requests</h5>
+<table class="table table-bordered table-striped">
+  <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr *ngFor="let l of recentLeaves">
+      <td>{{l.employee?.firstName}} {{l.employee?.lastName}}</td>
+      <td>{{l.leaveType?.leaveName}}</td>
+      <td>{{l.fromDate}}</td><td>{{l.toDate}}</td><td>{{l.totalDays}}</td>
+      <td><span class="badge bg-secondary">{{l.status}}</span></td>
+    </tr>
+  </tbody>
+</table>

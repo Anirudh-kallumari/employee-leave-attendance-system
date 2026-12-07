@@ -1,0 +1,28 @@
+<h3>Departments Master</h3>
+<div *ngIf="msg" class="alert alert-info py-2">{{msg}}</div>
+
+<form (ngSubmit)="save()" #f="ngForm" class="card p-3 mb-4">
+  <div class="row g-2">
+    <div class="col-md-3"><input class="form-control" name="code" [(ngModel)]="form.departmentCode" placeholder="Code (e.g. HR01)" required></div>
+    <div class="col-md-4"><input class="form-control" name="name" [(ngModel)]="form.departmentName" placeholder="Department Name" required></div>
+    <div class="col-md-3"><input class="form-control" name="loc" [(ngModel)]="form.location" placeholder="Location" required></div>
+    <div class="col-md-2 d-flex gap-1">
+      <button class="btn btn-primary w-100" [disabled]="f.invalid">{{editId ? 'Update' : 'Add'}}</button>
+      <button type="button" class="btn btn-secondary" *ngIf="editId" (click)="reset()">X</button>
+    </div>
+  </div>
+</form>
+
+<input class="form-control mb-2" [(ngModel)]="search" placeholder="Search departments...">
+<table class="table table-bordered">
+  <thead><tr><th>ID</th><th>Code</th><th>Name</th><th>Location</th><th>Actions</th></tr></thead>
+  <tbody>
+    <tr *ngFor="let d of filtered">
+      <td>{{d.departmentId}}</td><td>{{d.departmentCode}}</td><td>{{d.departmentName}}</td><td>{{d.location}}</td>
+      <td>
+        <button class="btn btn-sm btn-warning me-1" (click)="edit(d)">Edit</button>
+        <button class="btn btn-sm btn-danger" (click)="del(d.departmentId)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

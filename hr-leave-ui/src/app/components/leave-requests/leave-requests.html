@@ -1,0 +1,40 @@
+<h3>Leave Request & Approval Queue</h3>
+<div *ngIf="msg" class="alert alert-success py-2">{{msg}}</div>
+<div *ngIf="err" class="alert alert-danger py-2">{{err}}</div>
+
+<form (ngSubmit)="submit()" #f="ngForm" class="card p-3 mb-4">
+  <div class="row g-2">
+    <div class="col-md-3">
+      <select class="form-select" name="emp" [(ngModel)]="form.employeeId" required>
+        <option value="">Select Employee</option>
+        <option *ngFor="let e of emps" [value]="e.employeeId">{{e.firstName}} {{e.lastName}}</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" name="lt" [(ngModel)]="form.leaveTypeId" required>
+        <option value="">Leave Type</option>
+        <option *ngFor="let t of types" [value]="t.leaveTypeId">{{t.leaveName}}</option>
+      </select>
+    </div>
+    <div class="col-md-2"><input class="form-control" type="date" name="fd" [(ngModel)]="form.fromDate" required></div>
+    <div class="col-md-2"><input class="form-control" type="date" name="td" [(ngModel)]="form.toDate" required></div>
+    <div class="col-md-3"><input class="form-control" name="rs" [(ngModel)]="form.reason" placeholder="Reason" required></div>
+    <div class="col-md-12 mt-2"><button class="btn btn-primary" [disabled]="f.invalid">Submit Leave Request</button></div>
+  </div>
+</form>
+
+<table class="table table-bordered">
+  <thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Days</th><th>Reason</th><th>Status</th><th>Review Actions</th></tr></thead>
+  <tbody>
+    <tr *ngFor="let l of list">
+      <td>{{l.employee?.firstName}} {{l.employee?.lastName}}</td><td>{{l.leaveType?.leaveName}}</td>
+      <td>{{l.fromDate}} to {{l.toDate}}</td><td>{{l.totalDays}}</td><td>{{l.reason}}</td>
+      <td><span class="badge" [ngClass]="l.status==='APPROVED'?'bg-success':l.status==='REJECTED'?'bg-danger':'bg-warning text-dark'">{{l.status}}</span></td>
+      <td>
+        <button class="btn btn-sm btn-success me-1" *ngIf="l.status==='PENDING'" (click)="updateStatus(l.leaveRequestId, 'APPROVED')">Approve</button>
+        <button class="btn btn-sm btn-danger me-1" *ngIf="l.status==='PENDING'" (click)="updateStatus(l.leaveRequestId, 'REJECTED')">Reject</button>
+        <button class="btn btn-sm btn-secondary" *ngIf="l.status==='PENDING'" (click)="updateStatus(l.leaveRequestId, 'CANCELLED')">Cancel</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

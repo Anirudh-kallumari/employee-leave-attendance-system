@@ -1,0 +1,44 @@
+<h3>Daily Attendance Entry & Monthly Log</h3>
+<div *ngIf="msg" class="alert alert-success py-2">{{msg}}</div>
+<div *ngIf="err" class="alert alert-danger py-2">{{err}}</div>
+
+<form (ngSubmit)="save()" #f="ngForm" class="card p-3 mb-4">
+  <div class="row g-2">
+    <div class="col-md-3">
+      <select class="form-select" name="emp" [(ngModel)]="form.employeeId" required>
+        <option value="">Select Employee</option>
+        <option *ngFor="let e of emps" [value]="e.employeeId">{{e.firstName}} {{e.lastName}}</option>
+      </select>
+    </div>
+    <div class="col-md-2"><input class="form-control" type="date" name="dt" [(ngModel)]="form.attendanceDate" required></div>
+    <div class="col-md-2"><input class="form-control" type="time" name="ci" [(ngModel)]="form.checkIn"></div>
+    <div class="col-md-2"><input class="form-control" type="time" name="co" [(ngModel)]="form.checkOut"></div>
+    <div class="col-md-3">
+      <select class="form-select" name="st" [(ngModel)]="form.attendanceStatus" required>
+        <option value="PRESENT">PRESENT</option>
+        <option value="ABSENT">ABSENT</option>
+        <option value="HALF_DAY">HALF_DAY</option>
+        <option value="ON_LEAVE">ON_LEAVE</option>
+      </select>
+    </div>
+    <div class="col-md-9"><input class="form-control" name="rm" [(ngModel)]="form.remarks" placeholder="Remarks"></div>
+    <div class="col-md-3"><button class="btn btn-primary w-100" [disabled]="f.invalid">Mark Attendance</button></div>
+  </div>
+</form>
+
+<div class="mb-2">
+  <select class="form-select w-25" [(ngModel)]="filterEmp">
+    <option value="">Filter by Employee (All)</option>
+    <option *ngFor="let e of emps" [value]="e.employeeId">{{e.firstName}} {{e.lastName}}</option>
+  </select>
+</div>
+
+<table class="table table-bordered">
+  <thead><tr><th>Date</th><th>Employee</th><th>Check In</th><th>Check Out</th><th>Status</th><th>Remarks</th></tr></thead>
+  <tbody>
+    <tr *ngFor="let a of filtered">
+      <td>{{a.attendanceDate}}</td><td>{{a.employee?.firstName}} {{a.employee?.lastName}}</td>
+      <td>{{a.checkIn}}</td><td>{{a.checkOut}}</td><td>{{a.attendanceStatus}}</td><td>{{a.remarks}}</td>
+    </tr>
+  </tbody>
+</table>
